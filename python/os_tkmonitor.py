@@ -37,7 +37,7 @@ LOOP_INTERVAL = 1000
 # gpu vendor
 GPU_VENDOR = ""
 # vendor list
-vendor_list = ["nvidia", "nouveau", "amdpro", "radeon", "intel"]
+vendor_list = ["nvidia"]
 
 # arguments are passed to the program 
 if len(sys.argv) > 1:
@@ -105,7 +105,7 @@ class Application(ttk.Frame):
         except:
             try:
                 with open("/etc/issue") as f:
-                    return f.read().replace("\n","").replace("\l","").strip()
+                    return f.read().replace("\n","").replace("\\l","").strip()
             except:
                 return ""
      
@@ -450,34 +450,6 @@ class Application(ttk.Frame):
                 try:
                     import os_tkmonitor_nvidia
                     fr_nv = os_tkmonitor_nvidia.FNV(self.frame4, self.master, frg_color)
-                except:
-                    pass
-            # nouveau
-            elif GPU_VENDOR == "nouveau":
-                try:
-                    import os_tkmonitor_nouveau
-                    fr_nv = os_tkmonitor_nouveau.FNV(self.frame4, self.master, frg_color)
-                except Exception as E:
-                    pass
-            # amdpro
-            elif GPU_VENDOR == "amdpro":
-                try:
-                    import os_tkmonitor_amdpro
-                    fr_nv = os_tkmonitor_amdpro.FNV(self.frame4, self.master, frg_color)
-                except:
-                    pass
-            # radeon
-            elif GPU_VENDOR == "radeon":
-                try:
-                    import os_tkmonitor_radeon
-                    fr_nv = os_tkmonitor_radeon.FNV(self.frame4, self.master, frg_color)
-                except:
-                    pass
-            # intel
-            elif GPU_VENDOR == "intel":
-                try:
-                    import os_tkmonitor_intel
-                    fr_nv = os_tkmonitor_intel.FNV(self.frame4, self.master, frg_color)
                 except:
                     pass
 

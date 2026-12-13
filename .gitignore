@@ -1,0 +1,6 @@
+/rust/*.exe
+/rust/*.pdb
+/rust/*.png
+/rust/*.ilk
+/rust/shot.ps1
+__pycache__/

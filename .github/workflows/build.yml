@@ -1,0 +1,24 @@
+name: build
+
+on:
+  push:
+    branches: [ master ]
+    paths:
+      - "rust/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        run: |
+          cd rust
+          rustc --edition 2021 -O -C panic=abort -C lto=fat -C codegen-units=1 -C strip=symbols -C debuginfo=0 -C target-feature=+crt-static os_tkmonitor.rs -o os_tkmonitor.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: os_tkmonitor
+          path: rust/os_tkmonitor.exe

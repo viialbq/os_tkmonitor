@@ -1,25 +1,72 @@
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY. Anyone can use and modified it for any purpose. Just remember the author.
+# os_tkmonitor 2.0
 
-Os_tkmonitor
-by frank38
+A tiny Windows system monitor. The original Python/Tkinter app has been rewritten
+from scratch as a **single Rust file** with a native Win32 GUI: ~350 KB, no runtime,
+no dependencies, no installation.
 
-A simple system monitor in Python3/Tkinter.
+![CPU tab](docs/screenshots/cpu.png)
 
-This program is written using Python3 and Tkinter. The only external additional module required is psutil.
+## Tabs
 
-This program shows some infos about the PC. Among them, about CPU and GPU. About the GPU: at the moment only the Nvidia GPUs are supported (because I own one), but other vendors can be added easily: empty module are provided.
+- **CPU** - total load graph, live gauge, per-core bars with current clock
+- **Memory** - physical, commit and available memory + usage history
+- **Disks** - volumes, space usage, aggregate read/write throughput
+- **Network** - download/upload rates, totals, per-interface rates, history
+- **GPU** - adapter, dedicated VRAM, utilization (vendor-neutral)
+- **System** - OS, host, CPU, RAM, display, uptime, own footprint
 
-How to use: just type in the terminal 'python3 os_tkmonitor.py' or double click on it.
-In this case, no GPU infos are shown. To get them, type 'python3 os_tkmonitor.py 1 nvidia (or nouveau or amdpro or radeon or intel)' where 1 is the update interval of the cpu infos, and can be any integer number.
+| | |
+|---|---|
+| ![Network](docs/screenshots/network.png) | ![GPU](docs/screenshots/gpu.png) |
+| ![System](docs/screenshots/system.png) | ![Memory](docs/screenshots/memory.png) |
 
-The tab CPU shows some infos about the cpu: usage, frequencies and temperature per physical core.
+## Download
 
-The width and height of the level widgets per cpu core can be customized by changing some parameters in the beginning of the file os_tkmonitor.py.
+Grab the latest `os_tkmonitor.exe` from
+[Releases](https://github.com/viialbq/os_tkmonitor/releases/latest) and run it.
+Windows 10/11, x64. Portable - nothing to install.
 
-Please, whatch the pictures for a better explanation.
+## Usage
 
-![My image](https://github.com/frank038/os_tkmonitor/blob/master/tab1a.png)
-![My image](https://github.com/frank038/os_tkmonitor/blob/master/tab2.png)
-![My image](https://github.com/frank038/os_tkmonitor/blob/master/tab3a.png)
-![My image](https://github.com/frank038/os_tkmonitor/blob/master/tab4a.png)
-![My image](https://github.com/frank038/os_tkmonitor/blob/master/tab5a.png)
+- `1` ... `6` - switch tabs
+- `Left` / `Right` - switch tabs
+- `Esc` - quit
+
+Samples once per second. No config files, no telemetry, no network access.
+
+## Build
+
+Requires a Rust toolchain (GNU or MSVC):
+
+```powershell
+cd rust
+.\build.ps1
+```
+
+or directly:
+
+```powershell
+rustc --edition 2021 -O -C panic=abort -C lto=fat -C codegen-units=1 `
+      -C strip=symbols -C debuginfo=0 -C target-feature=+crt-static `
+      os_tkmonitor.rs -o os_tkmonitor.exe
+```
+
+## How it works
+
+Pure Win32 through FFI - no crates, no Cargo. CPU load from `GetSystemTimes` and
+`NtQuerySystemInformation`, memory from `GlobalMemoryStatusEx`, disks from
+`GetLogicalDrives` + `GetDiskFreeSpaceExW`, network from `GetIfTable`, and GPU /
+disk throughput from PDH performance counters (`GPU Engine`, `PhysicalDisk`).
+
+## Legacy version
+
+The original Python 3 + Tkinter implementation is kept in [`python/`](python/) for
+reference. It only supports NVIDIA; the empty AMD/Intel/Nouveau/Radeon stub modules
+were removed.
+
+## Credits
+
+Original concept and Python version by
+[frank38](https://github.com/frank038/os_tkmonitor).
+
+License: same as the original - free to use and modify, just remember the author.
