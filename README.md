@@ -58,6 +58,12 @@ Pure Win32 through FFI - no crates, no Cargo. CPU load from `GetSystemTimes` and
 `GetLogicalDrives` + `GetDiskFreeSpaceExW`, network from `GetIfTable`, and GPU /
 disk throughput from PDH performance counters (`GPU Engine`, `PhysicalDisk`).
 
+## Tested on
+
+Windows 11 (build 26200), x64 - Intel Core i5-12450H + NVIDIA GeForce RTX 3050 Ti
+Laptop. AMD and Intel GPU utilization uses the same vendor-neutral PDH counters,
+but it has **not been verified on AMD/Intel hardware** yet. Bug reports are welcome.
+
 ## Legacy version
 
 The original Python 3 + Tkinter implementation is kept in [`python/`](python/) for
