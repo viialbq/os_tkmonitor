@@ -64,6 +64,19 @@ Windows 11 (build 26200), x64 - Intel Core i5-12450H + NVIDIA GeForce RTX 3050 T
 Laptop. AMD and Intel GPU utilization uses the same vendor-neutral PDH counters,
 but it has **not been verified on AMD/Intel hardware** yet. Bug reports are welcome.
 
+## Known limitations
+
+- **GPU load on hybrid laptops** is summed across all adapters, so it can read
+  slightly high when both an iGPU and a dGPU are active. Windows exposes the
+  counters per engine, not per "primary" GPU.
+- **No temperatures.** Windows has no reliable vendor-neutral temperature source;
+  the Python version only had them on Linux via `lm-sensors`.
+- **Disk throughput is aggregate** (`\PhysicalDisk(_Total)`), not per volume.
+- **Network filter drivers** are folded into their physical adapter by matching
+  counters, so in a rare case two identical adapters could be merged.
+- AMD/Intel GPUs are untested (see above); everything else was verified on the
+  hardware listed under "Tested on".
+
 ## Legacy version
 
 The original Python 3 + Tkinter implementation is kept in [`python/`](python/) for
